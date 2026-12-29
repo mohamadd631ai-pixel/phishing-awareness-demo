@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>محاكاة توعوية للتصيد الإلكتروني</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:#f3f6fb;color:#172033;display:grid;place-items:center;padding:24px}
+    .card{width:min(100%,430px);background:#fff;border:1px solid #e4e9f2;border-radius:18px;padding:28px;box-shadow:0 14px 40px #1d355710}
+    .badge{display:inline-block;background:#fff3cd;color:#765400;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:bold}
+    h1{font-size:25px;margin:18px 0 8px} .sub{color:#667085;line-height:1.8;margin:0 0 22px}
+    label{display:block;font-size:14px;font-weight:bold;margin:14px 0 7px}
+    input{width:100%;padding:13px;border:1px solid #cfd7e4;border-radius:10px;font-size:16px;background:#fbfcfe}
+    button{width:100%;margin-top:20px;border:0;border-radius:10px;padding:14px;background:#2457c5;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+    .notice{margin-top:18px;padding:13px;background:#eef5ff;border-radius:10px;color:#234477;line-height:1.7;font-size:13px}
+    #result{display:none;margin-top:18px;padding:16px;border-radius:12px;background:#e8f7ee;color:#14532d;line-height:1.8}
+    footer{text-align:center;color:#98a2b3;font-size:12px;margin-top:20px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">محاكاة تعليمية — ليست صفحة تسجيل حقيقية</span>
+    <h1>نموذج توعوي لتسجيل الدخول</h1>
+    <p class="sub">هذه صفحة تدريبية لشرح كيف قد تبدو صفحات تسجيل الدخول المزيفة. لا تدخل أي كلمة مرور أو معلومات شخصية.</p>
+    <form id="demoForm">
+      <label for="user">اسم مستخدم تجريبي (اختياري)</label>
+      <input id="user" name="user" autocomplete="off" placeholder="مثال: student-demo">
+      <label for="pass">كلمة مرور تجريبية</label>
+      <input id="pass" name="pass" type="password" autocomplete="off" placeholder="لا تستخدم كلمة مرور حقيقية">
+      <button type="submit">متابعة التجربة</button>
+    </form>
+    <div class="notice">تذكّر: افحص عنوان الموقع قبل تسجيل الدخول، ولا تفتح روابط غير متوقعة، ولا تشارك رموز التحقق.</div>
+    <div id="result" role="status"><strong>أحسنت! هذه محاكاة توعوية.</strong><br>لم يتم إرسال أو حفظ أي بيانات. في الواقع، تحقق من عنوان الموقع وسبب طلب تسجيل الدخول قبل إدخال أي معلومات.</div>
+    <footer>مشروع توعية بأمن المعلومات</footer>
+  </main>
+  <script>
+    document.getElementById('demoForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('result').style.display='block';
+      document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+      this.reset();
+    });
+  </script>
+</body>
+</html>
